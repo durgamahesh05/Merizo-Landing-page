@@ -1,12 +1,12 @@
 import { useRef } from "react";
-import Footer from "../components/Footer.jsx";
-import useDocumentTitle from "../hooks/useDocumentTitle.js";
-import useTypedIntro from "../hooks/useTypedIntro.js";
+import Footer from "../components/Footer.tsx";
+import useDocumentTitle from "../hooks/useDocumentTitle.ts";
+import useTypedIntro from "../hooks/useTypedIntro.ts";
 import "./About.css";
 
 export default function About() {
   useDocumentTitle("About :: Merizo");
-  const introRef = useRef(null);
+  const introRef = useRef<HTMLDivElement>(null);
   useTypedIntro(introRef);
 
   return (

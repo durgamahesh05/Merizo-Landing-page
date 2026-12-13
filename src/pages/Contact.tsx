@@ -1,7 +1,7 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
-import Footer from "../components/Footer.jsx";
-import useDocumentTitle from "../hooks/useDocumentTitle.js";
+import Footer from "../components/Footer.tsx";
+import useDocumentTitle from "../hooks/useDocumentTitle.ts";
 import "./Contact.css";
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;

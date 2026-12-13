@@ -1,16 +1,16 @@
 import { useRef } from "react";
-import Footer from "../components/Footer.jsx";
-import BillCard from "../components/BillCard.jsx";
-import useDocumentTitle from "../hooks/useDocumentTitle.js";
-import useBillCardInteractions from "../hooks/useBillCardInteractions.js";
-import useGlobe from "../hooks/useGlobe.js";
-import { PLAY_STORE_URL, openPlayStore } from "../lib/playStore.js";
+import Footer from "../components/Footer.tsx";
+import BillCard from "../components/BillCard.tsx";
+import useDocumentTitle from "../hooks/useDocumentTitle.ts";
+import useBillCardInteractions from "../hooks/useBillCardInteractions.ts";
+import useGlobe from "../hooks/useGlobe.ts";
+import { PLAY_STORE_URL, openPlayStore } from "../lib/playStore.ts";
 
 export default function Home() {
   useDocumentTitle("Merizo - Split smarter. Settle faster.");
   useBillCardInteractions();
 
-  const globeRef = useRef(null);
+  const globeRef = useRef<HTMLDivElement>(null);
   useGlobe(globeRef);
 
   return (

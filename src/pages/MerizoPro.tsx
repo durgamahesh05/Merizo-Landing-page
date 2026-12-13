@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import useDocumentTitle from "../hooks/useDocumentTitle.js";
-import { PLAY_STORE_URL, openPlayStore } from "../lib/playStore.js";
+import useDocumentTitle from "../hooks/useDocumentTitle.ts";
+import { PLAY_STORE_URL, openPlayStore } from "../lib/playStore.ts";
 
 export default function MerizoPro() {
   useDocumentTitle("Merizo Pro - Plans");

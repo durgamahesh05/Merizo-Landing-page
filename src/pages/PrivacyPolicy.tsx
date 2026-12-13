@@ -1,5 +1,5 @@
-import Footer from "../components/Footer.jsx";
-import useDocumentTitle from "../hooks/useDocumentTitle.js";
+import Footer from "../components/Footer.tsx";
+import useDocumentTitle from "../hooks/useDocumentTitle.ts";
 import "./PrivacyPolicy.css";
 
 export default function PrivacyPolicy() {

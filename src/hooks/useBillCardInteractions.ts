@@ -2,14 +2,14 @@ import { useEffect } from "react";
 
 export default function useBillCardInteractions() {
   useEffect(() => {
-    const draggables = Array.from(document.querySelectorAll(".draggable"));
+    const draggables = Array.from(document.querySelectorAll<HTMLElement>(".draggable"));
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const rowBillMoveLimit = 72;
-    let activeBill = null;
+    let activeBill: HTMLElement | null = null;
     let initialX = 0;
     let initialY = 0;
 
-    function getCurrentTranslate(element) {
+    function getCurrentTranslate(element: HTMLElement) {
       const style = window.getComputedStyle(element);
       if (!style.transform || style.transform === "none") {
         return { x: 0, y: 0 };
@@ -26,7 +26,7 @@ export default function useBillCardInteractions() {
       }
     }
 
-    function isRowBill(element) {
+    function isRowBill(element: HTMLElement) {
       return element.closest(".bills-row") !== null;
     }
 
@@ -34,11 +34,11 @@ export default function useBillCardInteractions() {
       return window.matchMedia("(max-width: 640px)").matches ? 34 : rowBillMoveLimit;
     }
 
-    function clamp(value, min, max) {
+    function clamp(value: number, min: number, max: number) {
       return Math.min(Math.max(value, min), max);
     }
 
-    function getConstrainedTranslate(element, x, y) {
+    function getConstrainedTranslate(element: HTMLElement, x: number, y: number) {
       if (!isRowBill(element)) {
         return { x, y };
       }
@@ -50,7 +50,7 @@ export default function useBillCardInteractions() {
       };
     }
 
-    function handleParallax(event) {
+    function handleParallax(event: PointerEvent) {
       if (prefersReducedMotion || activeBill) return;
 
       const mouseX = event.clientX / window.innerWidth - 0.5;
@@ -69,7 +69,7 @@ export default function useBillCardInteractions() {
       });
     }
 
-    function handlePointerDown(event) {
+    function handlePointerDown(event: PointerEvent) {
       if (!(event.currentTarget instanceof HTMLElement)) return;
 
       activeBill = event.currentTarget;
@@ -87,7 +87,7 @@ export default function useBillCardInteractions() {
       activeBill.style.transition = "none";
     }
 
-    function handlePointerMove(event) {
+    function handlePointerMove(event: PointerEvent) {
       if (!activeBill) return;
       event.preventDefault();
 
@@ -102,7 +102,7 @@ export default function useBillCardInteractions() {
       activeBill.style.transform = `translate(${next.x}px, ${next.y}px)`;
     }
 
-    function handlePointerUp(event) {
+    function handlePointerUp(event: PointerEvent) {
       if (!activeBill) return;
 
       activeBill.releasePointerCapture?.(event.pointerId);

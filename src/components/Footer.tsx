@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { PLAY_STORE_URL } from "../lib/playStore.js";
+import type { ReactNode } from "react";
+import { PLAY_STORE_URL } from "../lib/playStore.ts";
 
-export default function Footer({ children }) {
+export default function Footer({ children }: { children?: ReactNode }) {
   return (
     <footer className="site-footer">
       {children}

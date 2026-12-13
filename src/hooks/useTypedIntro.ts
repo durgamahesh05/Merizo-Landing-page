@@ -1,9 +1,10 @@
 import { useEffect } from "react";
+import type React from "react";
 
-export default function useTypedIntro(introRef) {
+export default function useTypedIntro(introRef: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     const intro = introRef.current;
-    const lines = intro ? Array.from(intro.querySelectorAll("[data-type-line]")) : [];
+    const lines = intro ? Array.from(intro.querySelectorAll<HTMLElement>("[data-type-line]")) : [];
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (!intro || !lines.length || reduceMotion) {

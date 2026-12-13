@@ -1,6 +1,7 @@
 import { useEffect } from "react";
+import type React from "react";
 
-export default function useGlobe(globeRef) {
+export default function useGlobe(globeRef: React.RefObject<HTMLDivElement | null>) {
   useEffect(() => {
     const globe = globeRef.current;
     if (!globe) return;
